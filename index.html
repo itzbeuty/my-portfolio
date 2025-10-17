@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITZ BEAUTI | Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-black': '#0a0a0a',
+                        'custom-white': '#f5f5f5',
+                        'custom-gray': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom CSS for additional styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #f5f5f5, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f5f5f5, transparent);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(255, 255, 255, 0.1), 0 10px 10px -5px rgba(255, 255, 255, 0.04);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #333;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #f5f5f5, #a0a0a0);
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .bg-pattern {
+            background-image: radial-gradient(circle, rgba(245,245,245,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-custom-black text-custom-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-custom-black/80 backdrop-blur-md py-4 border-b border-gray-800">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-playfair gradient-text">ITZ BEAUTI</a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-gray-300 transition-colors">Home</a>
+                <a href="#about" class="hover:text-gray-300 transition-colors">About</a>
+                <a href="#skills" class="hover:text-gray-300 transition-colors">Skills</a>
+                <a href="#portfolio" class="hover:text-gray-300 transition-colors">Portfolio</a>
+                <a href="#contact" class="hover:text-gray-300 transition-colors">Contact</a>
+            </div>
+            
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-custom-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-custom-gray py-4 px-6">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="hover:text-gray-300 transition-colors">Home</a>
+                <a href="#about" class="hover:text-gray-300 transition-colors">About</a>
+                <a href="#skills" class="hover:text-gray-300 transition-colors">Skills</a>
+                <a href="#portfolio" class="hover:text-gray-300 transition-colors">Portfolio</a>
+                <a href="#contact" class="hover:text-gray-300 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden bg-pattern">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-custom-black z-10"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-1/4 left-1/4 w-20 h-20 rounded-full bg-white/10 floating-element"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-16 h-16 rounded-full bg-white/5 floating-element" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-1/3 w-12 h-12 rounded-full bg-white/15 floating-element" style="animation-delay: 4s;"></div>
+        
+        <div class="container mx-auto px-6 text-center z-20" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-bold font-playfair mb-6">
+                <span class="gradient-text">FOLASEWA</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 font-light">AKA <span class="font-bold gradient-text">ITZ BEAUTI</span></p>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 text-gray-300">
+                Creative Designer & Developer with a passion for building beautiful digital experiences.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#portfolio" class="px-8 py-3 bg-custom-white text-custom-black font-semibold rounded-lg hover:bg-gray-200 transition-colors">
+                    View My Work
+                </a>
+                <a href="#contact" class="px-8 py-3 border border-custom-white text-custom-white font-semibold rounded-lg hover:bg-white/10 transition-colors">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20">
+            <a href="#about" class="animate-bounce inline-block p-2 rounded-full border border-custom-white">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-custom-gray">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold font-playfair text-center mb-16" data-aos="fade-up">About Me</h2>
+            
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <div class="relative">
+                        <div class="w-80 h-80 mx-auto bg-gradient-to-br from-custom-white to-gray-400 rounded-full overflow-hidden border-4 border-custom-white shadow-2xl">
+                            <!-- Placeholder for profile image -->
+                            <div class="w-full h-full bg-custom-black flex items-center justify-center">
+                                <i class="fas fa-user text-6xl text-custom-white"></i>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-custom-white rounded-full flex items-center justify-center">
+                            <span class="text-custom-black font-bold text-lg">ITZ BEAUTI</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6 font-playfair">Hello, I'm FOLASEWA</h3>
+                    <p class="text-gray-300 mb-6">
+                        I'm a passionate creative professional with expertise in design and development. 
+                        My work focuses on creating visually stunning and highly functional digital experiences 
+                        that leave a lasting impression.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        With a keen eye for detail and a love for clean, elegant design, I bring ideas to life 
+                        through code and creativity. My favorite color palette is black and white, which reflects 
+                        my design philosophy - simplicity, elegance, and timeless beauty.
+                    </p>
+                    <p class="text-gray-300 mb-8">
+                        When I'm not designing or coding, you can find me exploring new culinary experiences 
+                        (I love ALL kinds of food!) and seeking inspiration in the world around me.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-custom-black px-4 py-2 rounded-lg border border-gray-700">
+                            <span class="text-custom-white font-semibold">UI/UX Design</span>
+                        </div>
+                        <div class="bg-custom-black px-4 py-2 rounded-lg border border-gray-700">
+                            <span class="text-custom-white font-semibold">Web Development</span>
+                        </div>
+                        <div class="bg-custom-black px-4 py-2 rounded-lg border border-gray-700">
+                            <span class="text-custom-white font-semibold">Brand Identity</span>
+                        </div>
+                        <div class="bg-custom-black px-4 py-2 rounded-lg border border-gray-700">
+                            <span class="text-custom-white font-semibold">Digital Art</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-custom-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold font-playfair text-center mb-16" data-aos="fade-up">My Skills</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Technical Skills -->
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-8 font-playfair">Technical Skills</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">UI/UX Design</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Web Development</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Graphic Design</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Brand Identity</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools & Technologies -->
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-8 font-playfair">Tools & Technologies</h3>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-custom-gray p-4 rounded-lg card-hover">
+                            <i class="fab fa-figma text-3xl mb-3"></i>
+                            <h4 class="font-semibold">Figma</h4>
+                        </div>
+                        
+                        <div class="bg-custom-gray p-4 rounded-lg card-hover">
+                            <i class="fab fa-adobe text-3xl mb-3"></i>
+                            <h4 class="font-semibold">Adobe Creative Suite</h4>
+                        </div>
+                        
+                        <div class="bg-custom-gray p-4 rounded-lg card-hover">
+                            <i class="fab fa-html5 text-3xl mb-3"></i>
+                            <h4 class="font-semibold">HTML/CSS</h4>
+                        </div>
+                        
+                        <div class="bg-custom-gray p-4 rounded-lg card-hover">
+                            <i class="fab fa-js-square text-3xl mb-3"></i>
+                            <h4 class="font-semibold">JavaScript</h4>
+                        </div>
+                        
+                        <div class="bg-custom-gray p-4 rounded-lg card-hover">
+                            <i class="fab fa-react text-3xl mb-3"></i>
+                            <h4 class="font-semibold">React</h4>
+                        </div>
+                        
+                        <div class="bg-custom-gray p-4 rounded-lg card-hover">
+                            <i class="fab fa-git-alt text-3xl mb-3"></i>
+                            <h4 class="font-semibold">Git</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-custom-gray">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold font-playfair text-center mb-16" data-aos="fade-up">My Portfolio</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-custom-black rounded-xl overflow-hidden card-hover" data-aos="zoom-in">
+                    <div class="h-48 bg-gradient-to-br from-custom-white to-gray-400 flex items-center justify-center">
+                        <i class="fas fa-palette text-5xl text-custom-black"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Brand Identity Design</h3>
+                        <p class="text-gray-400 mb-4">Complete brand identity for a modern tech startup.</p>
+                        <a href="#" class="text-custom-white font-semibold hover:underline">View Project →</a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-custom-black rounded-xl overflow-hidden card-hover" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="h-48 bg-gradient-to-br from-custom-white to-gray-400 flex items-center justify-center">
+                        <i class="fas fa-laptop-code text-5xl text-custom-black"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-Commerce Website</h3>
+                        <p class="text-gray-400 mb-4">Fully responsive online store with modern UI.</p>
+                        <a href="#" class="text-custom-white font-semibold hover:underline">View Project →</a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-custom-black rounded-xl overflow-hidden card-hover" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="h-48 bg-gradient-to-br from-custom-white to-gray-400 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-5xl text-custom-black"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mobile App UI</h3>
+                        <p class="text-gray-400 mb-4">User interface design for a fitness tracking app.</p>
+                        <a href="#" class="text-custom-white font-semibold hover:underline">View Project →</a>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="bg-custom-black rounded-xl overflow-hidden card-hover" data-aos="zoom-in">
+                    <div class="h-48 bg-gradient-to-br from-custom-white to-gray-400 flex items-center justify-center">
+                        <i class="fas fa-paint-brush text-5xl text-custom-black"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Illustration Series</h3>
+                        <p class="text-gray-400 mb-4">Digital art collection exploring monochromatic themes.</p>
+                        <a href="#" class="text-custom-white font-semibold hover:underline">View Project →</a>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="bg-custom-black rounded-xl overflow-hidden card-hover" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="h-48 bg-gradient-to-br from-custom-white to-gray-400 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-5xl text-custom-black"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Dashboard Design</h3>
+                        <p class="text-gray-400 mb-4">Analytics dashboard with data visualization.</p>
+                        <a href="#" class="text-custom-white font-semibold hover:underline">View Project →</a>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="bg-custom-black rounded-xl overflow-hidden card-hover" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="h-48 bg-gradient-to-br from-custom-white to-gray-400 flex items-center justify-center">
+                        <i class="fas fa-camera text-5xl text-custom-black"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Photography Portfolio</h3>
+                        <p class="text-gray-400 mb-4">Website for a professional photographer.</p>
+                        <a href="#" class="text-custom-white font-semibold hover:underline">View Project →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="px-8 py-3 border border-custom-white text-custom-white font-semibold rounded-lg hover:bg-white/10 transition-colors">
+                    View All Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-custom-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold font-playfair text-center mb-16" data-aos="fade-up">Get In Touch</h2>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6 font-playfair">Let's Create Something Amazing Together</h3>
+                    <p class="text-gray-300 mb-8">
+                        I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-custom-gray flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-gray-400">hello@itzbeauti.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-custom-gray flex items-center justify-center mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-gray-400">+1 (234) 567-8900</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-custom-gray flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Location</h4>
+                                <p class="text-gray-400">Lagos, Nigeria</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4 mt-8">
+                        <a href="#" class="w-10 h-10 rounded-full bg-custom-gray flex items-center justify-center hover:bg-custom-white hover:text-custom-black transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-custom-gray flex items-center justify-center hover:bg-custom-white hover:text-custom-black transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-custom-gray flex items-center justify-center hover:bg-custom-white hover:text-custom-black transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-custom-gray flex items-center justify-center hover:bg-custom-white hover:text-custom-black transition-colors">
+                            <i class="fab fa-dribbble"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block mb-2 font-semibold">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-custom-gray border border-gray-700 rounded-lg focus:outline-none focus:border-custom-white">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block mb-2 font-semibold">Your Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-custom-gray border border-gray-700 rounded-lg focus:outline-none focus:border-custom-white">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block mb-2 font-semibold">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 bg-custom-gray border border-gray-700 rounded-lg focus:outline-none focus:border-custom-white">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block mb-2 font-semibold">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 bg-custom-gray border border-gray-700 rounded-lg focus:outline-none focus:border-custom-white"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="px-8 py-3 bg-custom-white text-custom-black font-semibold rounded-lg hover:bg-gray-200 transition-colors w-full">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-custom-gray border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="#" class="text-2xl font-bold font-playfair gradient-text">ITZ BEAUTI</a>
+                </div>
+                
+                <div class="flex space-x-6 mb-4 md:mb-0">
+                    <a href="#home" class="hover:text-gray-300 transition-colors">Home</a>
+                    <a href="#about" class="hover:text-gray-300 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-gray-300 transition-colors">Skills</a>
+                    <a href="#portfolio" class="hover:text-gray-300 transition-colors">Portfolio</a>
+                    <a href="#contact" class="hover:text-gray-300 transition-colors">Contact</a>
+                </div>
+                
+                <div>
+                    <p class="text-gray-400 text-sm">© 2023 ITZ BEAUTI. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animate skill bars when they come into view
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.style.width;
+                    entry.target.style.width = '0';
+                    setTimeout(() => {
+                        entry.target.style.width = width;
+                    }, 300);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        skillBars.forEach(bar => {
+            observer.observe(bar);
+        });
+    </script>
+</body>
+</html>
